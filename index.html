@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooney Agamez — Educador Financiero</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d0d0d;
+  --paper:#f5f0e8;
+  --cream:#faf7f2;
+  --gold:#c9972a;
+  --gold2:#e8b84b;
+  --green:#1a5c38;
+  --green2:#2d7a4f;
+  --muted:#6b6560;
+  --border:#ddd8cf;
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:20px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(13,13,13,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,151,42,0.2);
+  transition:all 0.3s ease;
+}
+.nav-brand{
+  font-family:'DM Mono',monospace;
+  font-size:13px;letter-spacing:0.15em;color:var(--gold);
+  text-decoration:none;
+}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-size:13px;color:rgba(245,240,232,0.6);
+  text-decoration:none;letter-spacing:0.05em;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  background:var(--gold);color:var(--ink);
+  font-size:13px;font-weight:600;padding:10px 24px;
+  text-decoration:none;letter-spacing:0.03em;
+  transition:all 0.2s;
+}
+.nav-cta:hover{background:var(--gold2)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;background:var(--ink);
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:120px 60px 80px;
+}
+.hero-grid-overlay{
+  position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(255,255,255,0.025) 80px),
+    repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(255,255,255,0.025) 80px);
+  pointer-events:none;
+}
+.hero-orb{
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(201,151,42,0.12) 0%,transparent 70%);
+  pointer-events:none;
+  animation:orbFloat 8s ease-in-out infinite;
+}
+.hero-orb-1{width:600px;height:600px;top:-100px;right:-100px;animation-delay:0s}
+.hero-orb-2{width:400px;height:400px;bottom:-80px;left:-80px;animation-delay:3s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-20px) scale(1.05)}}
+
+.hero-inner{
+  max-width:1100px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:center;
+  position:relative;z-index:2;
+}
+.hero-eyebrow{
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:28px;display:flex;align-items:center;gap:12px;
+  opacity:0;animation:fadeUp 0.8s ease 0.2s forwards;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold)}
+
+h1.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,6vw,88px);
+  font-weight:900;line-height:0.95;
+  color:var(--paper);letter-spacing:-2px;
+  margin-bottom:16px;
+  opacity:0;animation:fadeUp 0.8s ease 0.4s forwards;
+}
+h1.hero-name .gold{color:var(--gold)}
+h1.hero-name .italic{font-style:italic}
+
+.hero-role{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-style:italic;
+  color:rgba(245,240,232,0.45);
+  margin-bottom:40px;
+  opacity:0;animation:fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-desc{
+  font-size:16px;line-height:1.75;
+  color:rgba(245,240,232,0.65);
+  max-width:520px;margin-bottom:48px;
+  opacity:0;animation:fadeUp 0.8s ease 0.8s forwards;
+}
+
+.hero-actions{
+  display:flex;gap:16px;align-items:center;
+  opacity:0;animation:fadeUp 0.8s ease 1s forwards;
+}
+.btn-gold{
+  background:var(--gold);color:var(--ink);
+  font-weight:600;font-size:15px;padding:16px 36px;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  transition:all 0.25s;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{
+  color:rgba(245,240,232,0.6);font-size:15px;
+  text-decoration:none;border-bottom:1px solid rgba(245,240,232,0.25);
+  padding-bottom:2px;transition:all 0.2s;
+}
+.btn-ghost:hover{color:var(--paper);border-color:var(--paper)}
+
+/* Hero card animado */
+.hero-card-wrap{
+  opacity:0;animation:fadeLeft 0.9s ease 0.6s forwards;
+}
+.hero-card{
+  background:#141414;border:1px solid rgba(201,151,42,0.25);
+  padding:40px 36px;position:relative;
+}
+.hero-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:4px;background:var(--gold);
+}
+.hc-label{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:24px;opacity:0.7;
+}
+.hc-stat{display:flex;flex-direction:column;gap:20px;margin-bottom:28px}
+.hc-item{display:flex;align-items:center;gap:16px}
+.hc-num{
+  font-family:'Playfair Display',serif;
+  font-size:36px;font-weight:700;color:var(--gold);
+  min-width:64px;line-height:1;
+}
+.hc-text{font-size:13px;color:rgba(245,240,232,0.55);line-height:1.4}
+.hc-divider{height:1px;background:rgba(255,255,255,0.07);margin:20px 0}
+.hc-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.15em;color:rgba(245,240,232,0.4);
+}
+.hc-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--gold);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+
+/* ── KEYFRAMES GENERALES ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── SECCIÓN GENÉRICA ── */
+.section{padding:100px 60px;max-width:1100px;margin:0 auto}
+.section-full{padding:100px 60px}
+.sec-label{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-label::after{content:'';width:40px;height:1px;background:var(--border)}
+h2.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,4vw,52px);font-weight:700;
+  line-height:1.15;margin-bottom:20px;
+}
+.sec-lead{
+  font-size:17px;color:var(--muted);line-height:1.75;
+  max-width:600px;margin-bottom:60px;
+}
+
+/* ── SOBRE MÍ ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-avatar-wrap{position:relative}
+.about-avatar{
+  width:100%;aspect-ratio:1;background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:120px;
+  font-weight:900;color:var(--gold);
+  position:relative;z-index:1;
+}
+.about-avatar-frame{
+  position:absolute;bottom:-12px;right:-12px;
+  width:100%;height:100%;
+  border:2px solid var(--gold);z-index:0;
+}
+.about-quote{
+  border-left:3px solid var(--gold);padding-left:24px;
+  margin:32px 0;
+  font-family:'Playfair Display',serif;
+  font-size:19px;font-style:italic;
+  color:var(--ink);line-height:1.6;
+}
+.about-text{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.about-values{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.av-item{
+  display:flex;align-items:center;gap:14px;
+  font-size:14px;color:var(--ink);
+}
+.av-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;
+}
+
+/* ── MÉTODO (PASOS) ── */
+.steps-section{background:var(--ink);padding:100px 60px}
+.steps-inner{max-width:1100px;margin:0 auto}
+.steps-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:1px;background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.08);
+  margin-top:60px;
+}
+.step-card{
+  background:var(--ink);padding:36px 24px;
+  transition:background 0.3s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.step-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s ease;
+}
+.step-card:hover{background:#181818}
+.step-card:hover::after{transform:scaleX(1)}
+.step-num{
+  font-family:'Playfair Display',serif;font-size:56px;
+  font-weight:900;color:rgba(201,151,42,0.12);
+  line-height:1;margin-bottom:8px;
+}
+.step-title{
+  font-family:'Playfair Display',serif;font-size:17px;
+  font-weight:700;color:var(--gold);margin-bottom:12px;
+}
+.step-desc{font-size:13px;color:rgba(245,240,232,0.5);line-height:1.65}
+
+/* ── PRODUCTO ── */
+.product-section{background:var(--paper);padding:100px 60px;border-top:1px solid var(--border)}
+.product-inner{max-width:1100px;margin:0 auto}
+.product-grid{display:grid;grid-template-columns:1fr 380px;gap:60px;align-items:start;margin-top:60px}
+.plantillas{display:flex;flex-direction:column;gap:20px}
+.plantilla-card{
+  background:var(--white);border:1px solid var(--border);
+  padding:28px 28px;display:flex;gap:20px;align-items:flex-start;
+  transition:all 0.25s;
+}
+.plantilla-card:hover{
+  border-color:var(--gold);transform:translateX(6px);
+}
+.p-icon{
+  width:44px;height:44px;background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:20px;
+}
+.p-num{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.2em;color:var(--gold);margin-bottom:6px;
+}
+.p-title{font-size:15px;font-weight:600;margin-bottom:6px}
+.p-desc{font-size:13px;color:var(--muted);line-height:1.6}
+.features-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.feat{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.feat-check{color:var(--gold);flex-shrink:0;font-weight:700}
+
+/* Price card */
+.price-card{
+  background:var(--ink);color:var(--paper);
+  padding:44px 36px;position:sticky;top:100px;
+}
+.pc-tag{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:28px;
+}
+.pc-items{display:flex;flex-direction:column;gap:0;margin-bottom:28px}
+.pc-line{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.07);
+  font-size:13px;
+}
+.pc-name{color:rgba(245,240,232,0.65)}
+.pc-price-old{
+  font-family:'DM Mono',monospace;font-size:12px;
+  color:rgba(245,240,232,0.3);text-decoration:line-through;
+}
+.pc-total{margin-top:20px;padding-top:20px;border-top:1px solid var(--gold)}
+.pc-total-label{font-size:11px;color:rgba(245,240,232,0.45);margin-bottom:6px}
+.pc-total-row{display:flex;align-items:baseline;gap:10px}
+.pc-total-price{
+  font-family:'Playfair Display',serif;
+  font-size:52px;font-weight:900;color:var(--gold);
+}
+.pc-total-old{
+  font-family:'DM Mono',monospace;font-size:13px;
+  color:rgba(245,240,232,0.3);text-decoration:line-through;
+}
+.pc-btn{
+  display:block;background:var(--gold);color:var(--ink);
+  font-weight:700;font-size:15px;padding:18px;
+  text-align:center;text-decoration:none;margin-top:24px;
+  transition:all 0.2s;
+}
+.pc-btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.pc-note{font-size:11px;color:rgba(245,240,232,0.35);text-align:center;margin-top:12px;line-height:1.5}
+
+/* ── ERRORES ── */
+.errors-section{background:var(--ink);padding:100px 60px}
+.errors-inner{max-width:1100px;margin:0 auto}
+.errors-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.06);
+  margin-top:60px;
+}
+.error-card{background:var(--ink);padding:32px 24px;transition:background 0.3s}
+.error-card:hover{background:#111}
+.e-num{
+  font-family:'Playfair Display',serif;font-size:44px;
+  font-weight:900;color:rgba(192,57,43,0.18);
+  line-height:1;margin-bottom:12px;
+}
+.e-title{font-size:13px;font-weight:600;color:#e88;margin-bottom:8px}
+.e-desc{font-size:12px;color:rgba(245,240,232,0.4);line-height:1.6}
+
+/* ── INVERSIÓN ── */
+.invest-section{background:var(--cream);padding:100px 60px;border-top:1px solid var(--border)}
+.invest-inner{max-width:1100px;margin:0 auto}
+.invest-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:60px}
+.invest-card{
+  background:var(--white);border:1px solid var(--border);
+  padding:28px 20px;text-align:center;
+  transition:all 0.25s;cursor:default;
+}
+.invest-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.invest-icon{font-size:28px;margin-bottom:16px;display:block}
+.invest-name{font-size:13px;font-weight:600;margin-bottom:8px}
+.invest-risk{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.15em;color:var(--muted);margin-bottom:8px;
+}
+.invest-from{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--gold);
+}
+
+/* ── PLAN 90 DÍAS ── */
+.plan-section{background:var(--paper);padding:100px 60px;border-top:1px solid var(--border)}
+.plan-inner{max-width:1100px;margin:0 auto}
+.plan-timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:60px}
+.plan-col{background:var(--paper);padding:36px 28px}
+.plan-period{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+}
+.plan-title{
+  font-family:'Playfair Display',serif;font-size:22px;
+  font-weight:700;margin-bottom:20px;
+}
+.plan-tasks{display:flex;flex-direction:column;gap:12px}
+.plan-task{
+  font-size:13px;color:var(--muted);
+  display:flex;gap:10px;align-items:flex-start;line-height:1.5;
+}
+.plan-task-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;margin-top:5px;
+}
+
+/* ── CTA FINAL ── */
+.cta-section{
+  background:var(--green);padding:120px 60px;
+  text-align:center;color:var(--paper);
+  position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'$0';
+  font-family:'Playfair Display',serif;
+  font-size:500px;font-weight:900;
+  color:rgba(255,255,255,0.04);
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;line-height:1;white-space:nowrap;
+}
+.cta-inner{position:relative;z-index:1}
+.cta-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,5vw,72px);font-weight:900;
+  line-height:1.05;max-width:720px;margin:0 auto 24px;
+}
+.cta-title .italic{font-style:italic;color:var(--gold2)}
+.cta-sub{font-size:18px;color:rgba(245,240,232,0.65);margin-bottom:52px}
+.cta-actions{display:flex;gap:20px;justify-content:center;align-items:center}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);padding:48px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid rgba(201,151,42,0.2);
+}
+.footer-brand{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;color:var(--paper);
+}
+.footer-brand span{color:var(--gold);font-style:italic}
+.footer-copy{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:rgba(245,240,232,0.3);letter-spacing:0.1em;
+}
+.footer-links{display:flex;gap:28px}
+.footer-links a{
+  font-size:13px;color:rgba(245,240,232,0.4);
+  text-decoration:none;transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--gold)}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* Stagger delays */
+.d1{transition-delay:0.05s}.d2{transition-delay:0.15s}.d3{transition-delay:0.25s}
+.d4{transition-delay:0.35s}.d5{transition-delay:0.45s}
+
+/* ── COUNTER ANIMADO ── */
+.counter{display:inline-block}
+
+/* ── TICKER (banda animada) ── */
+.ticker-wrap{
+  background:var(--gold);overflow:hidden;padding:14px 0;
+  border-top:1px solid rgba(0,0,0,0.1);
+}
+.ticker{
+  display:flex;gap:0;white-space:nowrap;
+  animation:ticker 25s linear infinite;
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--ink);padding:0 40px;
+  display:flex;align-items:center;gap:16px;
+}
+.ticker-sep{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,0.3)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .hero{padding:100px 24px 60px}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-card-wrap{display:none}
+  .section,.section-full,.steps-section,.product-section,.errors-section,.invest-section,.plan-section,.cta-section{padding:60px 24px}
+  .about-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:1fr}
+  .errors-grid{grid-template-columns:repeat(2,1fr)}
+  .invest-grid{grid-template-columns:repeat(2,1fr)}
+  .plan-timeline{grid-template-columns:1fr}
+  .cta-actions{flex-direction:column}
+  footer{flex-direction:column;gap:20px;text-align:center;padding:36px 24px}
+  .footer-links{flex-wrap:wrap;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">ROONEY AGAMEZ</a>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#metodo">Método</a></li>
+    <li><a href="#producto">Producto</a></li>
+    <li><a href="#plan">Plan 90 días</a></li>
+  </ul>
+  <a href="https://hotmart.com" class="nav-cta">Obtener el sistema →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Educador Financiero · Latinoamérica · 2026</div>
+      <h1 class="hero-name">
+        Rooney<br>
+        <span class="gold italic">Agamez</span>
+      </h1>
+      <p class="hero-role">Tu guía hacia la libertad financiera.</p>
+      <p class="hero-desc">
+        Ayudo a personas reales con ingresos reales a ordenar sus finanzas, liquidar sus deudas y empezar a construir riqueza — sin tecnicismos, sin magia, con un método probado.
+      </p>
+      <div class="hero-actions">
+        <a href="https://hotmart.com" class="btn-gold">Consigue el Sistema Cero Deudas →</a>
+        <a href="#sobre-mi" class="btn-ghost">Conóceme</a>
+      </div>
+    </div>
+
+    <div class="hero-card-wrap">
+      <div class="hero-card">
+        <div class="hc-label">Sistema Cero Deudas · Edición 2026</div>
+        <div class="hc-stat">
+          <div class="hc-item">
+            <div class="hc-num" id="cnt1">5</div>
+            <div class="hc-text">Pasos probados para salir de deudas</div>
+          </div>
+          <div class="hc-item">
+            <div class="hc-num" id="cnt2">90</div>
+            <div class="hc-text">Días de plan de acción con fechas</div>
+          </div>
+          <div class="hc-item">
+            <div class="hc-num" id="cnt3">3</div>
+            <div class="hc-text">Plantillas listas para usar</div>
+          </div>
+        </div>
+        <div class="hc-divider"></div>
+        <div class="hc-tag">
+          <div class="hc-dot"></div>
+          Disponible ahora en Hotmart
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <div class="ticker-item">Sistema Cero Deudas<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Regla 50/30/20<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Bola de Nieve<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Método Avalancha<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Fondo de Emergencia<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Interés Compuesto<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Libertad Financiera<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Rooney Agamez<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Sistema Cero Deudas<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Regla 50/30/20<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Bola de Nieve<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Método Avalancha<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Fondo de Emergencia<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Interés Compuesto<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Libertad Financiera<div class="ticker-sep"></div></div>
+    <div class="ticker-item">Rooney Agamez<div class="ticker-sep"></div></div>
+  </div>
+</div>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <div class="section">
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="about-avatar-wrap">
+          <div class="about-avatar">R</div>
+          <div class="about-avatar-frame"></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="sec-label">Sobre mí</div>
+        <h2 class="sec-title">No soy un teórico.<br>Soy alguien que lo vivió.</h2>
+        <blockquote class="about-quote">
+          "Sé lo que es llegar a fin de mes sin saber a dónde se fue el dinero."
+        </blockquote>
+        <p class="about-text">
+          Soy Rooney Agamez, educador financiero enfocado en el mercado latinoamericano. Mi misión es simple: llevar las herramientas de las finanzas personales a personas reales, con ingresos reales y deudas reales.
+        </p>
+        <p class="about-text">
+          Sé lo que es sentir que la deuda crece sin importar cuánto trabajas. Por eso creé el Sistema Cero Deudas: un método práctico, sin tecnicismos, que cualquier persona puede aplicar desde hoy.
+        </p>
+        <div class="about-values">
+          <div class="av-item"><div class="av-dot"></div>Método paso a paso probado con cientos de personas</div>
+          <div class="av-item"><div class="av-dot"></div>Ejercicios prácticos con plantillas listas para usar</div>
+          <div class="av-item"><div class="av-dot"></div>Estrategias adaptadas a la realidad de Latinoamérica</div>
+          <div class="av-item"><div class="av-dot"></div>Un plan de 90 días para ver resultados reales</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section id="metodo" class="steps-section">
+  <div class="steps-inner">
+    <div class="reveal">
+      <div class="sec-label" style="color:rgba(245,240,232,0.35)">El método</div>
+      <h2 class="sec-title" style="color:var(--paper)">5 pasos. 90 días.<br>Un resultado claro.</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal d1">
+        <div class="step-num">01</div>
+        <div class="step-title">Radiografía</div>
+        <p class="step-desc">Saber exactamente dónde estás hoy. Ingresos, gastos, deudas — todo sobre la mesa sin esconderse.</p>
+      </div>
+      <div class="step-card reveal d2">
+        <div class="step-num">02</div>
+        <div class="step-title">Presupuesto</div>
+        <p class="step-desc">La regla 50/30/20 adaptada a Latinoamérica. Un plan que te da libertad, no culpa ni restricción.</p>
+      </div>
+      <div class="step-card reveal d3">
+        <div class="step-num">03</div>
+        <div class="step-title">Deudas</div>
+        <p class="step-desc">Bola de Nieve o Avalancha — elige tu método y elimina cada deuda una por una de forma sistemática.</p>
+      </div>
+      <div class="step-card reveal d4">
+        <div class="step-num">04</div>
+        <div class="step-title">Emergencias</div>
+        <p class="step-desc">Tu colchón financiero. El fondo que evita que vuelvas a endeudarte cuando lo inesperado pasa.</p>
+      </div>
+      <div class="step-card reveal d5">
+        <div class="step-num">05</div>
+        <div class="step-title">Inversión</div>
+        <p class="step-desc">CDTs, ETFs, fondos colectivos. Los primeros pasos reales para que tu dinero trabaje para ti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTO -->
+<section id="producto" class="product-section">
+  <div class="product-inner">
+    <div class="reveal">
+      <div class="sec-label">Lo que recibes</div>
+      <h2 class="sec-title">El pack completo.<br>Acceso inmediato.</h2>
+      <p class="sec-lead">Ebook PDF + 3 plantillas funcionales en Excel/Google Sheets. Todo lo que necesitas para aplicar el sistema desde hoy.</p>
+    </div>
+    <div class="product-grid">
+      <div class="plantillas">
+        <div class="plantilla-card reveal d1">
+          <div class="p-icon">📘</div>
+          <div>
+            <div class="p-num">EBOOK PDF</div>
+            <div class="p-title">Sistema Cero Deudas — Edición 2026</div>
+            <p class="p-desc">Los 5 pasos del sistema, bonus de 7 errores y plan de 90 días con fechas concretas semana a semana.</p>
+          </div>
+        </div>
+        <div class="plantilla-card reveal d2">
+          <div class="p-icon">📊</div>
+          <div>
+            <div class="p-num">PLANTILLA 1</div>
+            <div class="p-title">Control de Gastos Mensual</div>
+            <p class="p-desc">Registro automático de ingresos y gastos con semáforo visual y regla 50/30/20 integrada.</p>
+            <div class="features-list">
+              <div class="feat"><span class="feat-check">✦</span>Cálculo automático por categoría</div>
+              <div class="feat"><span class="feat-check">✦</span>Semáforo verde / amarillo / rojo</div>
+              <div class="feat"><span class="feat-check">✦</span>Compatible Google Sheets y Excel</div>
+            </div>
+          </div>
+        </div>
+        <div class="plantilla-card reveal d3">
+          <div class="p-icon">💳</div>
+          <div>
+            <div class="p-num">PLANTILLA 2</div>
+            <div class="p-title">Calculadora de Deudas</div>
+            <p class="p-desc">Simula Bola de Nieve y Avalancha, calcula meses para liquidar y cuánto ahorras con pagos extra.</p>
+            <div class="features-list">
+              <div class="feat"><span class="feat-check">✦</span>Comparador de métodos automático</div>
+              <div class="feat"><span class="feat-check">✦</span>Tabla de amortización incluida</div>
+              <div class="feat"><span class="feat-check">✦</span>Hasta 10 deudas simultáneas</div>
+            </div>
+          </div>
+        </div>
+        <div class="plantilla-card reveal d4">
+          <div class="p-icon">🎯</div>
+          <div>
+            <div class="p-num">PLANTILLA 3</div>
+            <div class="p-title">Plan de Ahorro por Metas</div>
+            <p class="p-desc">Define hasta 10 metas con fecha, barra de progreso visual y proyección con interés compuesto.</p>
+            <div class="features-list">
+              <div class="feat"><span class="feat-check">✦</span>Simulador de 3 escenarios</div>
+              <div class="feat"><span class="feat-check">✦</span>Proyección a 36 meses</div>
+              <div class="feat"><span class="feat-check">✦</span>Distribución inteligente del ahorro</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="price-card">
+          <div class="pc-tag">Tu inversión hoy</div>
+          <div class="pc-items">
+            <div class="pc-line">
+              <span class="pc-name">Ebook Sistema Cero Deudas</span>
+              <span class="pc-price-old">$15 USD</span>
+            </div>
+            <div class="pc-line">
+              <span class="pc-name">Plantilla Control de Gastos</span>
+              <span class="pc-price-old">$10 USD</span>
+            </div>
+            <div class="pc-line">
+              <span class="pc-name">Calculadora de Deudas</span>
+              <span class="pc-price-old">$10 USD</span>
+            </div>
+            <div class="pc-line">
+              <span class="pc-name">Plan de Ahorro por Metas</span>
+              <span class="pc-price-old">$10 USD</span>
+            </div>
+          </div>
+          <div class="pc-total">
+            <div class="pc-total-label">Precio total del pack</div>
+            <div class="pc-total-row">
+              <div class="pc-total-price">$9 <small style="font-size:22px;font-weight:400">USD</small></div>
+              <span class="pc-total-old">$45 USD</span>
+            </div>
+          </div>
+          <a href="https://hotmart.com" class="pc-btn">Comprar ahora →</a>
+          <p class="pc-note">🔒 Pago seguro por Hotmart · Acceso inmediato<br>Disponible para toda Latinoamérica</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ERRORES -->
+<section class="errors-section">
+  <div class="errors-inner">
+    <div class="reveal">
+      <div class="sec-label" style="color:rgba(245,240,232,0.35)">Bonus incluido</div>
+      <h2 class="sec-title" style="color:var(--paper)">Los 7 errores que arruinan<br>tu progreso financiero</h2>
+    </div>
+    <div class="errors-grid">
+      <div class="error-card reveal d1">
+        <div class="e-num">1</div>
+        <div class="e-title">Compararte con los demás</div>
+        <p class="e-desc">Las redes muestran lo que la gente quiere aparentar, no su realidad financiera real.</p>
+      </div>
+      <div class="error-card reveal d2">
+        <div class="e-num">2</div>
+        <div class="e-title">Pedir prestado para pagar deudas</div>
+        <p class="e-desc">Un préstamo nuevo para pagar otro solo mueve el problema — no lo resuelve.</p>
+      </div>
+      <div class="error-card reveal d3">
+        <div class="e-num">3</div>
+        <div class="e-title">No tener metas claras</div>
+        <p class="e-desc">El ahorro sin un objetivo concreto no dura. Necesitas un "para qué" específico.</p>
+      </div>
+      <div class="error-card reveal d4">
+        <div class="e-num">4</div>
+        <div class="e-title">Gastar el aumento anticipado</div>
+        <p class="e-desc">Cuando mejores tus ingresos, mantén tu presupuesto y destina la diferencia a deudas.</p>
+      </div>
+      <div class="error-card reveal d1">
+        <div class="e-num">5</div>
+        <div class="e-title">Ignorar los gastos pequeños</div>
+        <p class="e-desc">$10.000 diarios en café son $3.600.000 al año. Los pequeños gastos destruyen presupuestos.</p>
+      </div>
+      <div class="error-card reveal d2">
+        <div class="e-num">6</div>
+        <div class="e-title">No revisar el presupuesto</div>
+        <p class="e-desc">El presupuesto no es un documento estático — revísalo y ajústalo cada mes sin falta.</p>
+      </div>
+      <div class="error-card reveal d3">
+        <div class="e-num">7</div>
+        <div class="e-title">Rendirse tras el primer tropiezo</div>
+        <p class="e-desc">Tendrás meses malos. Lo importante es retomar el plan lo antes posible.</p>
+      </div>
+      <div class="error-card reveal d4" style="display:flex;align-items:center;justify-content:center;background:#0a0a0a">
+        <div style="text-align:center;padding:20px">
+          <p style="font-family:'Playfair Display',serif;font-size:16px;color:var(--gold);font-style:italic;margin-bottom:20px;line-height:1.5">"Las finanzas personales son un maratón,<br>no una carrera de 100 metros."</p>
+          <a href="https://hotmart.com" class="btn-gold" style="font-size:13px;padding:12px 24px">Empezar ahora →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVERSIÓN -->
+<section class="invest-section">
+  <div class="invest-inner">
+    <div class="reveal">
+      <div class="sec-label">Paso 5 del sistema</div>
+      <h2 class="sec-title">Opciones de inversión<br>para principiantes en Latam</h2>
+      <p class="sec-lead">Una vez que tienes tus deudas bajo control y tu fondo de emergencia, es momento de poner tu dinero a trabajar.</p>
+    </div>
+    <div class="invest-grid">
+      <div class="invest-card reveal d1">
+        <span class="invest-icon">🏦</span>
+        <div class="invest-name">CDTs</div>
+        <div class="invest-risk">Riesgo muy bajo</div>
+        <div class="invest-from">Desde $500.000</div>
+      </div>
+      <div class="invest-card reveal d2">
+        <span class="invest-icon">💜</span>
+        <div class="invest-name">Cuenta alto rendimiento</div>
+        <div class="invest-risk">Riesgo muy bajo</div>
+        <div class="invest-from">Desde $1</div>
+      </div>
+      <div class="invest-card reveal d3">
+        <span class="invest-icon">📈</span>
+        <div class="invest-name">Fondos colectivos</div>
+        <div class="invest-risk">Riesgo bajo-medio</div>
+        <div class="invest-from">Desde $50.000</div>
+      </div>
+      <div class="invest-card reveal d4">
+        <span class="invest-icon">🌍</span>
+        <div class="invest-name">ETFs</div>
+        <div class="invest-risk">Riesgo medio</div>
+        <div class="invest-from">Desde $50.000</div>
+      </div>
+      <div class="invest-card reveal d5">
+        <span class="invest-icon">🏠</span>
+        <div class="invest-name">Crowdfunding inmobiliario</div>
+        <div class="invest-risk">Riesgo medio</div>
+        <div class="invest-from">Desde $500.000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN 90 DÍAS -->
+<section id="plan" class="plan-section">
+  <div class="plan-inner">
+    <div class="reveal">
+      <div class="sec-label">Hoja de ruta</div>
+      <h2 class="sec-title">Tu plan de 90 días<br>paso a paso.</h2>
+      <p class="sec-lead">No lo hagas todo el primer día. La consistencia gana siempre a la intensidad.</p>
+    </div>
+    <div class="plan-timeline">
+      <div class="plan-col reveal d1">
+        <div class="plan-period">Semanas 1 — 4</div>
+        <div class="plan-title">Diagnóstico y presupuesto</div>
+        <div class="plan-tasks">
+          <div class="plan-task"><div class="plan-task-dot"></div>Lista todos tus ingresos, gastos y deudas reales</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Abre la Plantilla 1 y llénala con tus datos</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Calcula tu margen de maniobra actual</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Diseña tu presupuesto con la regla 50/30/20</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Abre una cuenta de ahorros separada para el 20%</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Registra tus deudas con tasas en Plantilla 2</div>
+        </div>
+      </div>
+      <div class="plan-col reveal d2" style="background:var(--white)">
+        <div class="plan-period">Mes 2</div>
+        <div class="plan-title">Primer mes completo de ejecución</div>
+        <div class="plan-tasks">
+          <div class="plan-task"><div class="plan-task-dot"></div>Aplica el método bola de nieve o avalancha</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Deposita tu primer ahorro mensual del 20%</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Revisa tus gastos cada semana con la Plantilla 1</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Identifica categorías donde reducir gasto</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Haz al menos un pago extra a tu deuda prioritaria</div>
+        </div>
+      </div>
+      <div class="plan-col reveal d3">
+        <div class="plan-period">Mes 3</div>
+        <div class="plan-title">Revisión y proyección futura</div>
+        <div class="plan-tasks">
+          <div class="plan-task"><div class="plan-task-dot"></div>Analiza cuánto has pagado de deudas</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Mide cuánto has ahorrado en 90 días</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Usa Plantilla 3 para proyectar tu fondo de emergencia</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Investiga opciones de inversión para cuando tus deudas bajen</div>
+          <div class="plan-task"><div class="plan-task-dot"></div>Celebra cada avance — mereces reconocer el progreso</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <h2 class="cta-title">Tu libertad financiera<br>empieza con una <span class="italic">decisión.</span></h2>
+    <p class="cta-sub">No mañana. Hoy. El ebook + las 3 plantillas por $9 USD.</p>
+    <div class="cta-actions">
+      <a href="https://hotmart.com" class="btn-gold" style="font-size:17px;padding:20px 48px">Quiero el Sistema Cero Deudas →</a>
+      <span style="color:rgba(245,240,232,0.4);font-family:'DM Mono',monospace;font-size:12px">Acceso inmediato · Hotmart</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Rooney <span>Agamez</span></div>
+  <div class="footer-copy">© 2026 · Todos los derechos reservados</div>
+  <div class="footer-links">
+    <a href="https://hotmart.com">Hotmart</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#metodo">Método</a>
+    <a href="#producto">Producto</a>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => obs.observe(el));
+
+function animateCounter(el, target, duration){
+  let start = 0;
+  const step = (timestamp) => {
+    if(!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    el.textContent = Math.floor(progress * target);
+    if(progress < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  };
+  requestAnimationFrame(step);
+}
+
+setTimeout(() => {
+  animateCounter(document.getElementById('cnt1'), 5, 1200);
+  animateCounter(document.getElementById('cnt2'), 90, 1800);
+  animateCounter(document.getElementById('cnt3'), 3, 1000);
+}, 600);
+
+const ticker = document.getElementById('ticker');
+ticker.innerHTML += ticker.innerHTML;
+</script>
+</body>
+</html>
